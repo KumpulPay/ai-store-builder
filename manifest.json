@@ -1,8 +1,8 @@
 {
   "name": "KumpulPay Store Builder",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "language": "id-ID",
-  "description": "Prompt, skills, workflows, and knowledge base for building a KumpulPay independent online store.",
+  "description": "Prompt, skills, and knowledge base for building a KumpulPay independent online store.",
   "entrypoint": "project-instructions.md",
   "directories": [
     "knowledge",
@@ -14,6 +14,7 @@
   "skills": [
     "skills/brand-builder/SKILL.md",
     "skills/logo-generator/SKILL.md",
+    "skills/hero-banner-generator/SKILL.md",
     "skills/store-policies/SKILL.md",
     "skills/product-generator/SKILL.md"
   ]
