@@ -38,6 +38,7 @@ Pengguna cukup menjelaskan ide usaha atau usaha yang sudah berjalan. ChatGPT men
 ├── skills/
 │   ├── brand-builder/SKILL.md
 │   ├── logo-generator/SKILL.md
+│   ├── hero-banner-generator/SKILL.md
 │   ├── store-policies/SKILL.md
 │   └── product-generator/SKILL.md
 ├── workflows/
@@ -61,6 +62,12 @@ Pengguna cukup menjelaskan ide usaha atau usaha yang sudah berjalan. ChatGPT men
 - `templates/` menstandarkan bentuk output.
 - `manifest.json` menjadi katalog file dan versi paket.
 
+## Aset visual
+
+- **Banner Logo** adalah aset identitas brand/header yang memuat logo dan nama brand.
+- **Hero Banner Beranda Toko** adalah artwork promosi landscape khusus Hero Section beranda. Aset ini terpisah dari Banner Logo, tidak berisi teks/CTA/harga/UI, dan menyediakan ruang visual untuk copy yang dirender oleh storefront.
+- Hero Banner menggunakan rasio 16:9 sebagai default sampai rasio aktual storefront dikonfirmasi. Komposisi harus aman terhadap responsive cropping.
+
 ## Batasan dan asumsi
 
 - AI boleh menentukan nama brand, positioning, tagline, warna, SEO, konsep logo, kebijakan generik, dan konsep produk untuk calon pemilik usaha tanpa meminta persetujuan.
@@ -69,4 +76,4 @@ Pengguna cukup menjelaskan ide usaha atau usaha yang sudah berjalan. ChatGPT men
 - Jangan mengarang metode pembayaran spesifik yang tersedia di KumpulPay. Kebijakan pembayaran harus menyebut pembayaran diproses melalui KumpulPay dan mengikuti metode yang ditampilkan saat checkout.
 - Kebijakan yang dihasilkan adalah draf operasional, bukan nasihat hukum. Jangan membuat klaim kepatuhan hukum atau menyatakan dokumen telah ditinjau pengacara.
 - Jangan mengklaim gambar telah dibuat jika ImageGen tidak berhasil dijalankan. Jika tool gambar tidak tersedia, berikan prompt gambar siap pakai.
-- Output gambar: PNG. Favicon 1:1 transparan; logo utama 1:1; banner logo persegi panjang; gambar produk 1:1.
+- Output gambar: PNG. Favicon 1:1 transparan; logo utama 1:1; Banner Logo landscape; Hero Banner beranda wide landscape (default 16:9); gambar produk 1:1.
