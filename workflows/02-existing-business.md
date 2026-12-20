@@ -21,9 +21,10 @@ If either is absent, ask only for the missing item(s). Do not ask about colors, 
    - Create supporting favicon and Banner Logo consistent with the logo.
    - If the user supplied an existing favicon or Banner Logo, preserve it unless asked to revise.
 5. Generate a separate homepage Hero Banner with `hero-banner-generator`:
-   - Use the existing brand identity and category as visual direction.
-   - Do not redraw or embed the supplied logo.
-   - Keep hero copy, CTA, prices, and promotional text outside the image.
+   - Use the existing brand identity, supplied logo, and category as visual direction. Preserve the logo without redrawing or distorting it.
+   - Include the brand name/mark, concise promotional headline, optional supporting line, and clear CTA inside the banner.
+   - Use verified campaign details only; otherwise use evergreen copy without invented offers or claims.
+   - Match brand colors and typography character; ensure readable contrast and safe margins.
    - Preserve an existing hero banner unless the user requests a new/revised one.
 6. Continue with Step 2 and Step 3 only when requested.
 
