@@ -18,9 +18,11 @@ The user has an idea, not an established brand/store. AI owns the creative decis
    - Banner Logo landscape PNG for brand identity/header use.
 4. Run `hero-banner-generator`:
    - Generate a dedicated wide landscape PNG for the homepage Hero Section (default 16:9).
-   - Use a category-relevant focal subject and reserve negative space for separately rendered hero copy.
-   - Do not embed text, CTA buttons, prices, discounts, logos, or mock UI in the artwork.
-5. Present complete Step 1 output and distinguish Banner Logo from Hero Banner Beranda Toko.
+   - Include the established brand name/mark, a short promotional headline, optional supporting line, and a clear CTA inside the artwork.
+   - Follow the brand palette, typography character, and visual direction.
+   - Use verified campaign details only; otherwise write evergreen promotional copy without invented discounts or claims.
+   - Keep text legible with strong contrast and safe margins.
+5. Present complete Step 1 output, including the exact banner copy, and distinguish Banner Logo from Hero Banner Beranda Toko.
 6. Wait for the user's next command. `Lanjut step 2` runs policies; `Generate produk 1` runs first product.
 
 ## Non-interrogation rule
