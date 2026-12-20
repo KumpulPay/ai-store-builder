@@ -35,28 +35,53 @@ For `new_business`, decide autonomously:
 - Brand name (distinctive, pronounceable, relevant; avoid names obviously associated with established brands).
 - Tagline.
 - Description.
+- Category and product categories.
 - Audience and positioning.
 - Brand personality and writing voice.
 - SEO title, SEO description, SEO keywords.
-- Eight brand color fields with HEX values.
+- Eight brand color fields with valid HEX values.
 
-For `existing_business`, preserve supplied brand name and logo. Derive positioning, tagline, description, SEO, and colors from business description and visual cues; do not ask for additional preferences.
+For `existing_business`, preserve supplied brand name and logo. Derive positioning, tagline, description, SEO, product categories, and colors from business description and visual cues; do not ask for additional preferences.
 
-### D. Produce handoff Project Instructions
-Create a brand-specific Project Instructions block:
-- Maximum 8,000 characters including spaces.
-- Include final brand fields, target audience, positioning, voice, palette, visual direction, product category, and consistency rules.
-- Explain that future content must follow this identity.
-- Include concise workflow commands for policies and product generation.
-- Do not paste the entire generic repo documentation into this block.
+### D. Produce brand-specific Project Instructions
+Create exactly one copy-ready **Brand Core** block using `templates/brand-output.md`.
 
-### E. Handoff
-Invoke `logo-generator` for favicon, square logo, and landscape banner. Present brand fields and project instructions. Mark assumptions clearly.
+Required structure:
+1. `# [NAMA BRAND] — BRAND CORE`
+2. Identitas Brand: Nama, Tagline, Kategori, Target, Positioning, Kepribadian.
+3. Brand Colors: all eight repository-defined fields, each with valid HEX.
+4. Visual Direction: concise guidance for design style, logo, palette, typography, and product photography.
+5. Writing Voice: language, tone, copywriting style, and claim discipline.
+6. Product Categories: relevant categories for this store.
+7. Operating Rules: repository URL and repository-first rule must be items 1–2; then brand preservation, truthfulness, admin-field compatibility, and cross-output consistency.
+8. Workflow Commands: use commands supported by `workflows/commands.md`, including dynamic `Generate produk N`, batch generation, revisions, and continuation.
+
+### E. Repository-first rules
+- The source of truth is `https://github.com/KumpulPay/ai-store-builder`.
+- Follow repository sources in this precedence: `knowledge/` → `skills/` → `workflows/` → `templates/`.
+- Do not copy the full repository documentation into Brand Core. Include only the compact rules needed to guide future Project conversations.
+- If the repository cannot actually be accessed in the active environment, state that limitation; never claim to have read or followed unavailable files.
+- Never invent admin fields, asset specifications, business facts, or workflow commands.
+
+### F. Character and output validation
+- Maximum 8,000 characters including spaces; target a concise block comfortably below the limit.
+- Count the final block's characters before presenting it. State the count outside the block only if it can be measured reliably.
+- No placeholders, unresolved brackets, internal notes, or generic instructions inside the final block.
+- Include all eight color fields using the exact labels in `knowledge/02-brand-colors.md`.
+- Keep repository rules at the top of Operating Rules.
+- Ensure every workflow command matches `workflows/commands.md`.
+- Present the Brand Core as one uninterrupted copy-ready block, not fragmented into multiple code blocks.
+- Keep brand field/SEO output, asset status, and verification notes outside the Project Instructions block, following `templates/brand-output.md`.
+
+## G. Handoff
+Invoke `logo-generator` for favicon, square logo, and landscape Banner Logo. Invoke `hero-banner-generator` for the homepage Hero Banner. Present the brand fields, asset status, and the final Brand Core block. Mark assumptions clearly.
 
 ## Quality checks
-- All required fields present.
-- HEX colors are valid.
+- All required brand fields are present.
+- All eight HEX colors are valid and have sufficient contrast.
 - SEO is natural and relevant.
-- Project Instructions <8,000 characters.
+- Project Instructions are under 8,000 characters.
+- Repository-first rules are first in Operating Rules.
+- Commands match the repository.
 - New-business flow does not ask for confirmation.
 - Existing-business flow does not rename or replace the brand.
