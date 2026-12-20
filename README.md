@@ -65,8 +65,9 @@ Pengguna cukup menjelaskan ide usaha atau usaha yang sudah berjalan. ChatGPT men
 ## Aset visual
 
 - **Banner Logo** adalah aset identitas brand/header yang memuat logo dan nama brand.
-- **Hero Banner Beranda Toko** adalah artwork promosi landscape khusus Hero Section beranda. Aset ini terpisah dari Banner Logo, tidak berisi teks/CTA/harga/UI, dan menyediakan ruang visual untuk copy yang dirender oleh storefront.
-- Hero Banner menggunakan rasio 16:9 sebagai default sampai rasio aktual storefront dikonfirmasi. Komposisi harus aman terhadap responsive cropping.
+- **Hero Banner Beranda Toko** adalah artwork promosi landscape khusus Hero Section beranda. Banner wajib menampilkan identitas brand, headline promosi singkat, dan CTA yang jelas sebagai bagian dari desain gambar. Copy harus konsisten dengan identitas brand dan mudah dibaca.
+- Gunakan penawaran spesifik hanya jika detail promo diberikan atau terverifikasi. Jika tidak, gunakan pesan evergreen seperti ajakan menjelajahi koleksi atau berbelanja tanpa mengarang diskon/harga.
+- Hero Banner menggunakan rasio 16:9 sebagai default sampai rasio aktual storefront dikonfirmasi. Komposisi teks, CTA, dan objek utama harus aman terhadap responsive cropping.
 
 ## Batasan dan asumsi
 
