@@ -6,6 +6,10 @@ Paket prompt, skills, dan knowledge base untuk membantu calon pelaku usaha memba
 
 Pengguna cukup menjelaskan ide usaha atau usaha yang sudah berjalan. ChatGPT menjalankan proses secara mandiri, mengambil keputusan kreatif dan operasional yang wajar, serta menghasilkan konten siap dipindahkan ke admin panel KumpulPay.
 
+## Panduan lengkap
+
+Ikuti [Panduan Penggunaan dari Awal sampai Akhir](docs/panduan-penggunaan.md) untuk proses lengkap: persiapan ChatGPT Project, pembuatan brand, kebijakan toko, pendaftaran KumpulPay, konfigurasi admin, publikasi, katalog produk, dan akses mobile.
+
 ## Cara menggunakan
 
 1. Unggah/hosting folder repo ini pada GitHub dengan visibilitas **Public**.
