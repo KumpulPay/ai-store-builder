@@ -21,14 +21,13 @@ Jangan mengambil `knowledge/03-visual-assets.md`, `skills/logo-generator`, atau 
 ## Execution — Step 1
 1. Tentukan kategori, target pelanggan, positioning, karakter brand, nama, tagline, deskripsi, SEO, dan palet warna.
 2. Isi seluruh field Data Brand dan delapan field Brand Color sesuai knowledge.
-3. Buat satu blok Project Instructions/Brand Core spesifik brand berdasarkan template, maksimal 8.000 karakter.
+3. Buat satu blok Project Instructions/Brand Core spesifik brand, maksimal 8.000 karakter.
 4. Validasi label, kelengkapan field, HEX, dan batas karakter.
-5. Sajikan **hanya** tiga bagian berikut, dengan format isi sesuai template dan tanpa perubahan struktur:
-   1. **Data Brand — Admin KumpulPay**
-   2. **Brand Color — Admin KumpulPay**
-   3. **Project Instructions**
-6. Jangan sertakan ringkasan konsep terpisah, aset visual, gambar, prompt gambar, catatan, alasan kreatif, status proses, paragraf pembuka, atau penutup.
-7. Tandai `brand_ready` setelah tiga bagian selesai.
+5. Render **hanya** bagian **Format output final** dalam `templates/brand-output.md`. Template adalah satu-satunya kontrak format; jangan menambah, menghapus, mengganti nama, memindahkan, atau menggandakan elemen.
+6. Isi setiap field tepat satu kali di lokasinya. Pengulangan identitas inti dan delapan warna di Brand Core diperbolehkan hanya karena template mensyaratkannya. Jangan mengulang SEO atau data lain.
+7. Project Instructions berisi tepat satu fenced code block tanpa pengantar atau penjelasan di luar blok.
+8. Jangan sertakan judul template, instruksi internal, quality gate, ringkasan konsep, aset visual, gambar, prompt gambar, catatan, alasan kreatif, status proses, paragraf pembuka, atau penutup.
+9. Tandai `brand_ready` setelah tiga bagian selesai.
 
 ## Explicit visual-asset command
 Hanya jika pengguna mengirim `Buatkan favicon dan banner final` (atau instruksi jelas yang setara):
