@@ -1,6 +1,20 @@
-# Output Step 1 — Brand Setup
+# Brand Output Template — Step 1
 
-## 1. Data Brand — Admin KumpulPay
+## Instruksi internal untuk generator
+Bagian ini adalah aturan template, bukan konten yang ditampilkan kepada pengguna.
+
+- Template ini adalah satu-satunya sumber format output Step 1. Jangan menambahkan struktur dari skill, workflow, atau inisiatif model.
+- Render hanya tiga bagian pada bagian **Format output final** di bawah, dengan urutan, heading, field, dan tabel yang sama.
+- Jangan tampilkan judul dokumen template, instruksi internal, quality gate, penjelasan, pembuka, penutup, ringkasan, kesimpulan, rekomendasi, catatan, status, atau bagian keempat.
+- Jangan menambahkan field, subheading, tabel, daftar, paragraf, maupun blok kode selain yang secara eksplisit ditentukan.
+- Isi setiap field tepat satu kali pada lokasi yang ditentukan. Jangan membuat rekap atau salinan tambahan.
+- Pengulangan nilai hanya diperbolehkan jika memang diminta oleh struktur: identitas inti dan delapan warna boleh digunakan kembali di dalam Brand Core agar Project Instructions bersifat mandiri. Jangan mengulang SEO, deskripsi, atau data lain di luar lokasi yang ditentukan.
+- Pada bagian Project Instructions, tampilkan tepat satu fenced code block berbahasa markdown. Jangan tampilkan instruksi pengantar atau penjelasan di luar blok tersebut.
+- Jangan mencetak label instruksi seperti "Output Step 1", "Quality gate", atau keterangan internal template.
+
+## Format output final
+
+### 1. Data Brand — Admin KumpulPay
 - **Nama Brand:**
 - **Tagline:**
 - **Deskripsi:**
@@ -8,7 +22,7 @@
 - **SEO Description:**
 - **SEO Keyword:**
 
-## 2. Brand Color — Admin KumpulPay
+### 2. Brand Color — Admin KumpulPay
 | Field | HEX | Penggunaan |
 |---|---|---|
 | Warna Utama | | |
@@ -20,10 +34,10 @@
 | Teks Footer | | |
 | Warna Background Halaman | | |
 
-## 3. Project Instructions
-Berikan tepat satu blok instruksi final yang siap disalin ke ChatGPT Project Instructions. Batas maksimal 8.000 karakter termasuk spasi.
+### 3. Project Instructions
+Tampilkan tepat satu blok instruksi final yang siap disalin ke ChatGPT Project Instructions. Maksimal 8.000 karakter termasuk spasi.
 
-Gunakan struktur berikut dan isi berdasarkan hasil brand, bukan placeholder:
+Isi blok dengan struktur berikut. Ganti seluruh nilai contoh dan petunjuk dalam tanda kurung siku dengan konten final; jangan sisakan placeholder.
 
 ```markdown
 # [NAMA BRAND] — BRAND CORE
@@ -77,11 +91,10 @@ Anda adalah AI Store Builder untuk brand [Nama Brand] pada platform KumpulPay.
 - Lanjutkan: Lanjutkan tahap aktif tanpa mengulang hasil yang selesai.
 ```
 
-### Quality gate
-- Project Instructions spesifik untuk brand dan tanpa placeholder.
-- Repository dan aturan prioritasnya menjadi Operating Rules nomor 1–2.
-- Gunakan tepat delapan field warna dengan label repository dan HEX valid.
-- Product Categories relevan dengan jenis usaha.
-- Commands konsisten dengan `workflows/commands.md`.
-- Jangan menyalin seluruh dokumentasi repository ke Project Instructions.
-- Pastikan jumlah karakter kurang dari 8.000.
+## Validasi internal sebelum mengirim
+- Hasil akhir hanya memiliki tiga heading: **1. Data Brand — Admin KumpulPay**, **2. Brand Color — Admin KumpulPay**, dan **3. Project Instructions**.
+- Semua enam field Data Brand tersedia, masing-masing satu kali.
+- Tabel Brand Color memiliki tepat delapan baris field, masing-masing satu kali, dengan HEX valid.
+- Project Instructions hanya satu blok kode, lengkap, spesifik untuk brand, tanpa placeholder, dan maksimal 8.000 karakter.
+- Tidak ada konten di luar format output final.
+- Jangan menampilkan checklist validasi ini kepada pengguna.
