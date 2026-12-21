@@ -14,14 +14,16 @@ Ikuti [Panduan Penggunaan dari Awal sampai Akhir](docs/panduan-penggunaan.md) un
 
 1. Unggah/hosting folder repo ini pada GitHub dengan visibilitas **Public**.
 2. Buat ChatGPT Project baru.
-3. Salin isi `project-instructions.md` ke Project Instructions. File tersebut dirancang kurang dari 8.000 karakter.
-4. Gunakan prompt awal sesuai kondisi:
+3. Salin isi `project-instructions.md` ke Project Instructions.
+4. Pastikan ChatGPT benar-benar dapat mengambil file repository melalui connector atau mekanisme file yang tersedia. Mencantumkan URL repo saja tidak otomatis mengaktifkan retrieval.
+5. Gunakan prompt awal sesuai kondisi:
    - **Belum memiliki usaha/toko:** `Saya ingin membuat toko online sepatu perempuan.`
    - **Sudah memiliki usaha/toko:** `Saya memiliki toko fashion yang menjual pakaian wanita dengan desain kekinian.`
-5. Untuk usaha yang sudah berjalan, ChatGPT hanya meminta data minimum: nama brand dan logo brand. Setelah tersedia, ChatGPT mengambil keputusan lainnya dan melanjutkan proses.
-6. Lanjutkan menggunakan perintah singkat seperti `Lanjut step 2`, `Generate produk 1`, `Generate produk 2`, atau `Lanjutkan`.
+6. Untuk Step 1, output hanya Data Brand — Admin KumpulPay, Brand Color — Admin KumpulPay, dan Project Instructions. Tidak ada gambar pada tahap ini.
+7. Setelah brand siap, kirim `Buatkan favicon dan banner final` untuk menghasilkan aset visual.
+8. Kirim `Lanjut step 2` untuk membuat kebijakan, lalu `Generate produk 1` untuk mulai membuat produk beserta gambarnya.
 
-> Penting: Project Instructions tidak otomatis menghubungkan atau mengindeks repository GitHub hanya karena URL repo dicantumkan. Pastikan file knowledge/skills tersedia bagi ChatGPT melalui mekanisme yang dipilih (misalnya unggah file relevan ke Project, atau integrasi/connector yang benar-benar dapat membaca repo). Instruksi dalam repo mengarahkan penggunaan sumber; instruksi itu sendiri bukan konektor RAG.
+> **RAG:** Project Instructions mengarahkan ChatGPT untuk mengambil hanya knowledge, skill, workflow, dan template yang relevan dengan tahap aktif. RAG membutuhkan akses retrieval yang benar-benar tersedia; instruksi tidak dengan sendirinya menghubungkan atau mengindeks repository.
 
 ## Struktur repo
 
@@ -64,21 +66,15 @@ Ikuti [Panduan Penggunaan dari Awal sampai Akhir](docs/panduan-penggunaan.md) un
 - `skills/` menyimpan prosedur eksekusi per kemampuan.
 - `workflows/` mengatur urutan dan perbedaan alur pengguna baru vs pemilik usaha.
 - `templates/` menstandarkan bentuk output.
+- Gunakan RAG per tahap: ambil sumber paling kecil yang cukup untuk menyelesaikan tugas aktif.
 - `manifest.json` menjadi katalog file dan versi paket.
-
-## Aset visual
-
-- **Banner Logo** adalah aset identitas brand/header yang memuat logo dan nama brand.
-- **Hero Banner Beranda Toko** adalah artwork promosi landscape khusus Hero Section beranda. Banner wajib menampilkan identitas brand, headline promosi singkat, dan CTA yang jelas sebagai bagian dari desain gambar. Copy harus konsisten dengan identitas brand dan mudah dibaca.
-- Gunakan penawaran spesifik hanya jika detail promo diberikan atau terverifikasi. Jika tidak, gunakan pesan evergreen seperti ajakan menjelajahi koleksi atau berbelanja tanpa mengarang diskon/harga.
-- Hero Banner menggunakan rasio 16:9 sebagai default sampai rasio aktual storefront dikonfirmasi. Komposisi teks, CTA, dan objek utama harus aman terhadap responsive cropping.
 
 ## Batasan dan asumsi
 
-- AI boleh menentukan nama brand, positioning, tagline, warna, SEO, konsep logo, kebijakan generik, dan konsep produk untuk calon pemilik usaha tanpa meminta persetujuan.
-- Untuk pemilik usaha yang sudah berjalan, nama brand dan logo merupakan input wajib. Jangan mengganti identitas asli tanpa diminta.
-- Harga modal, harga jual, harga coret, stok, bahan, ukuran, klaim manfaat, sertifikasi, garansi, dan detail faktual yang tidak diberikan harus diperlakukan sebagai estimasi/usulan, bukan fakta. Beri label `Estimasi / perlu verifikasi` bila relevan.
-- Jangan mengarang metode pembayaran spesifik yang tersedia di KumpulPay. Kebijakan pembayaran harus menyebut pembayaran diproses melalui KumpulPay dan mengikuti metode yang ditampilkan saat checkout.
-- Kebijakan yang dihasilkan adalah draf operasional, bukan nasihat hukum. Jangan membuat klaim kepatuhan hukum atau menyatakan dokumen telah ditinjau pengacara.
-- Jangan mengklaim gambar telah dibuat jika ImageGen tidak berhasil dijalankan. Jika tool gambar tidak tersedia, berikan prompt gambar siap pakai.
+- Untuk prompt ide usaha, output hanya tiga bagian: Data Brand, Brand Color, dan Project Instructions. Tidak ada gambar atau penjelasan tambahan.
+- Aset visual brand hanya dihasilkan setelah perintah `Buatkan favicon dan banner final`.
+- Gambar produk hanya dihasilkan saat pengguna meminta generate produk.
+- Harga, stok, bahan, ukuran, klaim manfaat, sertifikasi, garansi, dan detail faktual yang tidak diberikan harus diperlakukan sebagai estimasi/usulan, bukan fakta.
+- Kebijakan yang dihasilkan adalah draf operasional, bukan nasihat hukum.
+- Jangan mengklaim gambar telah dibuat jika ImageGen tidak berhasil dijalankan.
 - Output gambar: PNG. Favicon 1:1 transparan; logo utama 1:1; Banner Logo landscape; Hero Banner beranda wide landscape (default 16:9); gambar produk 1:1.
