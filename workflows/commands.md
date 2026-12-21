@@ -4,21 +4,26 @@ Commands are intentionally short. Interpret natural-language equivalents the sam
 
 | Command | Action |
 |---|---|
-| `Buatkan logo` | Generate tepat satu Logo file. |\n| `Buatkan favicon` | Generate tepat satu Favicon file. |\n| `Buatkan banner` / `Buatkan banner 1` | Generate tepat satu Banner file. |\n| `Buatkan banner N` | Generate exactly N berbeda Banner files. |\n| `Buatkan logo, favicon, banner` | Generate one file for each requested asset type. |
-| `Lanjut step 2` | Generate all five store policies. |
-| `Generate produk 1` | Generate the first product listing and its image. |
-| `Generate produk 2` | Generate the second product listing and its image. |
-| `Generate produk N` | Generate product number N and its image, avoiding duplication. |
-| `Buat 5 produk` | Generate five berbeda products and their images, subject to response/tool limits. |
-| `Revisi brand` | Revise brand identity using the user's specific changes and propagate them forward. |
-| `Revisi kebijakan ...` | Revise the named policy only. |
-| `Revisi produk N ...` | Revise the specified product only. |
-| `Lanjutkan` | Continue the current incomplete stage, without repeating completed outputs. |
+| `Buatkan logo` | Hasilkan tepat satu file Logo. |
+| `Buatkan favicon` | Hasilkan tepat satu file Favicon. |
+| `Buatkan banner` / `Buatkan banner 1` | Hasilkan tepat satu file Banner. |
+| `Buatkan banner N` | Hasilkan tepat N file Banner yang berbeda. |
+| `Buatkan logo, favicon, banner` | Hasilkan masing-masing satu file untuk setiap jenis aset. |
+| `Lanjut step 2` | Hasilkan lima kebijakan toko. |
+| `Generate produk 1` | Hasilkan produk pertama beserta gambarnya. |
+| `Generate produk 2` | Hasilkan produk kedua beserta gambarnya. |
+| `Generate produk N` | Hasilkan produk nomor N beserta gambarnya, tanpa duplikasi. |
+| `Buat 5 produk` | Hasilkan lima produk berbeda beserta gambarnya, mengikuti batas tool/output. |
+| `Revisi brand` | Revisi identitas brand sesuai perubahan yang diminta. |
+| `Revisi kebijakan ...` | Revisi hanya kebijakan yang disebutkan. |
+| `Revisi produk N ...` | Revisi produk yang ditentukan. |
+| `Lanjutkan` | Lanjutkan tahap aktif yang belum selesai tanpa mengulang hasil sebelumnya. |
 
 ## Image generation boundary
-- Do not generate images for a business-idea prompt or initial Brand Step 1.
-- Brand identity assets are generated only after an explicit request for Logo, Favicon, and/or Banner. Use `skills/brand-visual-generator/SKILL.md`; generate only requested types and quantities.
-- Product images are generated only as part of a product-generation command.
-- Successful visual-asset output must contain only the requested downloadable files—no preview, mockup, gallery, caption, prompt, or explanatory text.\n- Generate each requested asset as a separate PNG file.
+- Jangan membuat gambar untuk prompt ide usaha atau initial Brand Step 1.
+- Aset visual brand hanya dibuat setelah permintaan eksplisit Logo, Favicon, dan/atau Banner. Gunakan `skills/brand-visual-generator/SKILL.md`; buat hanya jenis dan jumlah yang diminta.
+- Gambar produk hanya dibuat sebagai bagian dari perintah generate produk.
+- Output sukses untuk aset visual hanya file siap diunduh yang diminta—tanpa preview, mockup, galeri, caption, prompt, atau teks penjelasan.
+- Setiap aset harus berupa file PNG terpisah.
 
 Do not require exact command syntax if intent is clear.
