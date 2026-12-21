@@ -1,37 +1,46 @@
 # Workflow 2 — Existing Business / Existing Store
 
 ## Example input
-“Saya memiliki toko fashion yang menjual pakaian wanita dengan desain kekinian.”
+"Saya memiliki toko fashion yang menjual pakaian wanita dengan desain kekinian."
 
 ## Interpretation
-The user already operates a business/store. Preserve the existing brand rather than inventing a replacement.
+Pengguna sudah memiliki usaha. Pertahankan nama brand dan identitas visual yang diberikan.
 
 ## Minimum required input
 - Nama brand.
-- Logo brand (uploaded image).
+- File/logo brand.
 
-If either is absent, ask only for the missing item(s). Do not ask about colors, typography, target market, tagline, or other preferences.
+Jika salah satu belum tersedia, minta hanya data yang belum ada. Jangan meminta brief atau preferensi tambahan.
 
-## Execution after minimum input
-1. Preserve brand name and logo.
-2. Infer audience, positioning, brand voice, tagline, description, SEO fields, product categories, and color palette from supplied business description and logo.
-3. Create exactly one brand-specific Project Instructions **Brand Core** block using `templates/brand-output.md`:
-   - Include the six identity fields and all eight HEX color fields.
-   - Put repository-first rules first in Operating Rules.
-   - Use only commands defined in `workflows/commands.md`.
-   - Keep the complete block under 8,000 characters and free of placeholders.
-4. Generate brand assets with `logo-generator`:
-   - Existing logo is the reference and must not be replaced.
-   - Create supporting favicon and Banner Logo consistent with the logo.
-   - If the user supplied an existing favicon or Banner Logo, preserve it unless asked to revise.
-5. Generate a separate homepage Hero Banner with `hero-banner-generator`:
-   - Use the existing brand identity, supplied logo, and category as visual direction. Preserve the logo without redrawing or distorting it.
-   - Include the brand name/mark, concise promotional headline, optional supporting line, and clear CTA inside the banner.
-   - Use verified campaign details only; otherwise use evergreen copy without invented offers or claims.
-   - Match brand colors and typography character; ensure readable contrast and safe margins.
-   - Preserve an existing hero banner unless the user requests a new/revised one.
-6. Present complete Step 1 output using `templates/brand-output.md`. Keep SEO fields, asset status, and verification notes outside the single copy-ready Brand Core block.
-7. Continue with Step 2 and Step 3 only when requested.
+## Retrieval (RAG)
+Setelah input minimum tersedia, baca hanya:
+- `knowledge/00-operating-principles.md`
+- `knowledge/01-brand-fields.md`
+- `knowledge/02-brand-colors.md`
+- `knowledge/06-content-quality.md`
+- `knowledge/07-workflow-and-state.md`
+- `skills/brand-builder/SKILL.md`
+- `templates/brand-output.md`
 
-## Non-interrogation rule
-Once brand name and logo are provided, make all remaining reasonable decisions autonomously.
+Jangan mengambil sumber visual atau memanggil ImageGen pada Step 1.
+
+## Execution — Step 1
+1. Pertahankan nama brand dan logo yang diberikan.
+2. Turunkan positioning, tagline, deskripsi, SEO, kategori produk, dan palet warna dari informasi usaha dan identitas yang tersedia.
+3. Buat satu blok Project Instructions/Brand Core spesifik brand, maksimal 8.000 karakter.
+4. Validasi semua field dan HEX.
+5. Sajikan **hanya** tiga bagian, tanpa tambahan:
+   1. **Data Brand — Admin KumpulPay**
+   2. **Brand Color — Admin KumpulPay**
+   3. **Project Instructions**
+6. Gunakan struktur dan field template tanpa mengubah format. Jangan sertakan ringkasan, aset visual, gambar, prompt gambar, catatan, penjelasan, atau paragraf pembuka/penutup.
+
+## Explicit visual-asset command
+Hanya setelah pengguna mengirim `Buatkan favicon dan banner final`:
+1. Ambil `knowledge/03-visual-assets.md`, `skills/logo-generator/SKILL.md`, dan `skills/hero-banner-generator/SKILL.md`.
+2. Gunakan logo yang diberikan sebagai referensi dan jangan menggambar ulang atau mendistorsinya.
+3. Buat aset visual yang diminta sesuai spesifikasi.
+4. Jangan mengganti identitas brand atau mengulang output Step 1.
+
+## Stage handoff
+Lanjutkan ke kebijakan atau produk hanya saat diminta. Gambar produk hanya dibuat pada workflow generate produk.
