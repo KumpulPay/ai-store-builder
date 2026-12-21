@@ -34,12 +34,13 @@ Jangan mengambil sumber visual atau memanggil ImageGen pada Step 1.
 7. Project Instructions berisi tepat satu fenced code block tanpa pengantar atau penjelasan di luar blok.
 8. Jangan sertakan judul template, instruksi internal, quality gate, ringkasan, aset visual, gambar, prompt gambar, catatan, penjelasan, atau paragraf pembuka/penutup.
 
-## Explicit visual-asset command
-Hanya setelah pengguna mengirim `Buatkan favicon dan banner final`:
-1. Ambil `knowledge/03-visual-assets.md`, `skills/logo-generator/SKILL.md`, dan `skills/hero-banner-generator/SKILL.md`.
-2. Gunakan logo yang diberikan sebagai referensi dan jangan menggambar ulang atau mendistorsinya.
-3. Buat aset visual yang diminta sesuai spesifikasi.
-4. Jangan mengganti identitas brand atau mengulang output Step 1.
+## Explicit visual-asset requests
+Untuk permintaan eksplisit Logo, Favicon, dan/atau Banner:
+1. Ambil `knowledge/03-visual-assets.md` dan `skills/brand-visual-generator/SKILL.md`.
+2. Gunakan logo yang diberikan sebagai sumber kebenaran; jangan menggambar ulang, mendistorsi, atau menggantinya kecuali pengguna secara eksplisit meminta desain logo baru.
+3. Hasilkan hanya jenis dan jumlah aset yang diminta, masing-masing sebagai file PNG terpisah.
+4. Output sukses hanya file siap diunduh tanpa preview, mockup, gambar tambahan, atau teks lain.
+5. Jangan mengganti identitas brand atau mengulang output Step 1.
 
 ## Stage handoff
 Lanjutkan ke kebijakan atau produk hanya saat diminta. Gambar produk hanya dibuat pada workflow generate produk.
