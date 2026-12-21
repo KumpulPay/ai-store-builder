@@ -95,16 +95,17 @@ Project Instructions khusus brand membantu menjaga konsistensi nama, positioning
 
 Setelah identitas brand ditetapkan, kirim prompt:
 
-> Buatkan favicon dan banner final.
+> Buatkan logo, favicon, banner.
 
-AI akan menindaklanjuti aset visual sesuai spesifikasi repository. Periksa setiap aset dan pastikan penggunaannya tepat:
+Skill visual mendukung pembuatan aset secara parsial atau sekaligus. Gunakan perintah sesuai kebutuhan:
 
-- **Favicon:** ikon kecil untuk identitas tab/browser.
-- **Logo Brand:** logo utama.
-- **Banner Logo:** identitas brand untuk area header.
-- **Hero Banner Beranda:** banner promosi untuk bagian utama halaman beranda, dengan identitas brand, headline, dan CTA di dalam desain.
+- `Buatkan logo` — satu file logo.
+- `Buatkan favicon` — satu file favicon.
+- `Buatkan banner 1` — satu file banner.
+- `Buatkan banner N` — N file banner berbeda.
+- `Buatkan logo, favicon, banner` — satu file untuk setiap jenis aset.
 
-Jika aset sudah dihasilkan pada Step 1, perintah ini digunakan untuk menyelesaikan atau memfinalisasi aset yang belum selesai, bukan membuat identitas brand baru. Simpan file hasil generasi agar mudah diunggah ke dashboard.
+Output yang berhasil hanya berupa file PNG siap diunduh, tanpa preview atau keterangan tambahan. Simpan file hasil generasi untuk diunggah ke dashboard.
 
 ### 6. Buat kebijakan toko — Step 2
 
@@ -179,7 +180,7 @@ Unggah logo atau aset identitas yang sesuai dengan field yang tersedia. Sesuaika
 
 Buka menu **Kelola Toko → Beranda Toko**.
 
-Masukkan konten dan aset beranda dari hasil AI, termasuk Hero Banner beranda. Pastikan banner yang diunggah memang merupakan Hero Banner, bukan Banner Logo.
+Masukkan konten dan aset beranda dari hasil AI, termasuk Hero Banner beranda. Pastikan banner yang diunggah sesuai dengan area banner beranda yang disediakan dashboard.
 
 Periksa kembali teks, urutan konten, dan tampilan visual setelah disimpan.
 
@@ -270,7 +271,7 @@ Pastikan nomor produk yang dibuat tidak menghasilkan produk duplikat. Sebelum di
 Buka URL toko melalui browser handphone. Periksa:
 
 - Tampilan halaman beranda.
-- Logo dan Hero Banner.
+- Logo dan Banner.
 - Keterbacaan teks dan warna.
 - Daftar produk dan detail produk.
 - Pilihan variant.
@@ -295,7 +296,7 @@ Sebelum mulai menerima pesanan, lakukan pemeriksaan akhir terhadap status publik
 | Perintah | Fungsi |
 |---|---|
 | Prompt ide usaha | Memulai pembuatan brand dan Step 1. |
-| Buatkan favicon dan banner final | Menyelesaikan aset visual brand. |
+| Buatkan logo / favicon / banner N | Menghasilkan hanya aset visual yang diminta. |
 | Lanjutkan ke STEP 2 | Membuat lima kebijakan toko. |
 | Generate produk 1 | Membuat produk pertama. |
 | Generate produk N | Membuat produk ke-N tanpa mengulang produk sebelumnya. |
@@ -310,7 +311,7 @@ Sebelum mulai menerima pesanan, lakukan pemeriksaan akhir terhadap status publik
 - [ ] ChatGPT Project dibuat dan repository dapat diakses.
 - [ ] Identitas brand, Data Brand, dan Brand Color tersedia.
 - [ ] Brand Core disalin ke Project Instructions.
-- [ ] Favicon, Logo Brand, Banner Logo, dan Hero Banner sudah diperiksa.
+- [ ] Logo, Favicon, dan Banner yang dibutuhkan sudah dihasilkan dan diperiksa.
 - [ ] Lima kebijakan toko sudah dibuat dan diverifikasi.
 - [ ] Akun Toko Online Mandiri sudah didaftarkan.
 - [ ] Profile Saya dan Profile Organisasi sudah dilengkapi.
