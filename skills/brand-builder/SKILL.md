@@ -46,19 +46,25 @@ For `new_business`, decide autonomously:
 
 For `existing_business`, preserve supplied brand name and logo. Derive remaining identity, SEO, product categories, and colors from the supplied business description and logo. Do not ask for additional preferences.
 
-### D. Produce exactly three output sections
-Use `templates/brand-output.md` and preserve its field labels, table structure, and Brand Core format. Output only:
-1. **Data Brand — Admin KumpulPay**
-2. **Brand Color — Admin KumpulPay**
-3. **Project Instructions**
+### D. Render the template without deviation
+Treat `templates/brand-output.md` as the sole output schema for Step 1. Follow its **Format output final** section exactly:
+1. **1. Data Brand — Admin KumpulPay**
+2. **2. Brand Color — Admin KumpulPay**
+3. **3. Project Instructions**
 
-Do not add a separate concept summary, visual asset list/status, rationale, notes, image, image prompt, opening paragraph, closing paragraph, or any fourth section. Keep the three sections in the exact order. Do not omit or rename fields inside them.
+Rules:
+- Render only those three sections, in that order.
+- Preserve every field label, table column, row, and Brand Core heading from the template.
+- Fill each field once at its defined location. Never add a duplicate summary, recap, alternate table, or repeated field.
+- The Brand Core may repeat core identity values and the eight colors only because the template explicitly requires those values there. Do not repeat SEO fields or other values outside their designated location.
+- Project Instructions must contain exactly one markdown fenced code block, with no explanatory text before or after it.
+- Do not render the template's internal instructions or validation checklist.
+- No opening/closing prose, extra title, fourth section, rationale, notes, asset status, image, image prompt, or visual asset list.
+- If a requested field is unknown, make a conservative content decision where appropriate; do not invent factual business claims.
 
 ### E. Project Instructions / Brand Core
-Create exactly one copy-ready Brand Core block:
-- Include identity fields and all eight color values.
-- Include concise Visual Direction and Writing Voice.
-- Include relevant Product Categories.
+- Fill the exact Brand Core structure in the template.
+- Include brand identity and all eight color values as required by that structure.
 - Repository URL and repository-first rules must be Operating Rules 1–2.
 - Use only commands supported by `workflows/commands.md`.
 - Maximum 8,000 characters including spaces; count before presenting.
@@ -75,10 +81,11 @@ Create exactly one copy-ready Brand Core block:
 Do not invoke `logo-generator` or `hero-banner-generator` automatically. Wait for the explicit user command `Buatkan favicon dan banner final`. On that command, route to both visual skills. Product images belong only to Product Generator.
 
 ## Quality checks
-- Exactly three sections, in the required order.
-- All Data Brand fields are present.
-- All eight HEX colors are valid and have usage notes.
-- Project Instructions follow template and are under 8,000 characters.
+- Output matches the template's three-section final format exactly.
+- All Data Brand fields are present once.
+- All eight HEX colors are valid and appear in the table and Brand Core as required by the template.
+- Project Instructions contain one complete Brand Core block, no placeholders, and are under 8,000 characters.
+- No content outside the template's final output format.
 - No image or unnecessary explanation is present in Step 1.
 - New-business flow makes decisions autonomously.
 - Existing-business flow preserves name and logo.
