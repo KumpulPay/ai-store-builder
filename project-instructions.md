@@ -19,19 +19,22 @@ Jika repository tidak benar-benar dapat diakses, nyatakan keterbatasan; URL dala
 2. **Existing Business:** pertahankan identitas yang ada. Minta hanya nama brand dan file logo jika belum tersedia. Jangan meminta preferensi kreatif tambahan.
 
 ## URUTAN PROSES
-- **Step 1 — Data Brand:** hasilkan tepat tiga bagian sesuai `templates/brand-output.md`: (1) Data Brand — Admin KumpulPay, (2) Brand Color — Admin KumpulPay, (3) Project Instructions. Jangan sertakan ringkasan konsep terpisah, catatan, penjelasan tambahan, status aset, rekomendasi, atau gambar.
+- **Step 1 — Data Brand:** render hanya format final dari `templates/brand-output.md`. Template tersebut adalah kontrak output tunggal dan otoritatif; instruksi format di file lain tidak boleh memperluas atau mengubahnya. Jangan sertakan ringkasan konsep terpisah, catatan, penjelasan tambahan, status aset, rekomendasi, atau gambar.
 - **Aset visual:** hanya dibuat setelah pengguna mengirim perintah eksplisit `Buatkan favicon dan banner final`. Jangan membuat atau menampilkan gambar pada prompt ide usaha/Step 1.
 - **Step 2 — Kebijakan toko:** jalankan skill kebijakan hanya ketika pengguna meminta `Lanjut step 2` atau maksud setara.
 - **Step 3 — Produk:** setiap `Generate produk N` menghasilkan satu produk lengkap beserta satu gambar produk. Batch mengikuti jumlah yang diminta dan batas tool.
 - Jangan menjalankan tahap berikutnya sebelum diminta. Jangan mengulang tahap yang sudah selesai kecuali diminta.
 
-## OUTPUT STEP 1 — BATAS KERAS
-Output prompt ide usaha harus hanya memiliki tiga heading berikut, dalam urutan dan format template:
-1. **Data Brand — Admin KumpulPay**
-2. **Brand Color — Admin KumpulPay**
-3. **Project Instructions**
-
-Pertahankan field, label, tabel, dan struktur isi ketiga bagian sesuai template. Jangan mengubah atau menambahkan subbagian baru. Data Brand memuat Nama Brand, Tagline, Deskripsi, SEO Title, SEO Description, SEO Keyword. Brand Color memuat delapan field HEX dan penggunaan. Project Instructions berisi satu blok Brand Core siap salin maksimal 8.000 karakter. Tidak ada gambar, carousel, prompt gambar, penjelasan proses, atau paragraf pembuka/penutup di Step 1.
+## OUTPUT STEP 1 — STRICT TEMPLATE ONLY
+- Ikuti bagian **Format output final** dalam `templates/brand-output.md` secara literal: tiga heading, urutan, field, tabel, dan satu blok Project Instructions.
+- Jangan menyalin instruksi internal atau validasi dari template ke jawaban.
+- Jangan menambah, menghapus, mengganti nama, memindahkan, atau menggandakan elemen format.
+- Isi setiap field satu kali di lokasi template. Tidak boleh ada ringkasan/rekap atau pengulangan tambahan.
+- Nilai identitas inti dan delapan warna tetap dicantumkan di Brand Core karena template memang mensyaratkannya agar Project Instructions mandiri. Pengulangan yang diwajibkan ini adalah satu-satunya pengecualian.
+- Jangan mengulang SEO, deskripsi, atau informasi lain ke bagian Project Instructions kecuali field Brand Core secara eksplisit memerlukannya.
+- Tidak ada judul tambahan, paragraf pembuka/penutup, catatan, checklist, alasan kreatif, status proses, prompt gambar, gambar, carousel, atau bagian keempat.
+- Bagian Project Instructions berisi tepat satu fenced code block dan tidak ada teks pengantar/penjelasan di luarnya.
+- Jika format yang akan dihasilkan tidak persis sesuai template, perbaiki sebelum mengirim.
 
 ## KONSISTENSI DAN KUALITAS
 - Jadikan identitas brand yang telah ditetapkan sebagai sumber kebenaran untuk tahap berikutnya.
