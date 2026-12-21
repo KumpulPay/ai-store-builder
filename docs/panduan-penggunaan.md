@@ -74,7 +74,7 @@ AI akan menyusun identitas dan kebutuhan awal brand. Pastikan hasil yang diberik
 - **Identitas Brand:** kategori usaha, target pelanggan, positioning, kepribadian, dan gaya komunikasi.
 - **Data Brand:** nama brand, tagline, deskripsi, SEO title, SEO description, dan SEO keyword.
 - **Brand Color:** delapan field warna dengan kode HEX.
-- **Aset Visual:** favicon, logo brand, Banner Logo, dan Hero Banner beranda.
+- **Aset Visual:** favicon, logo brand, Banner Logo, dan Banner beranda.
 - **Project Instructions:** Brand Core khusus brand yang siap disalin ke Project Instructions.
 
 Periksa nama brand dan penulisan konten. Untuk informasi bisnis yang belum diketahui, pastikan AI menandainya sebagai usulan atau hal yang perlu diverifikasi.
@@ -180,7 +180,7 @@ Unggah logo atau aset identitas yang sesuai dengan field yang tersedia. Sesuaika
 
 Buka menu **Kelola Toko → Beranda Toko**.
 
-Masukkan konten dan aset beranda dari hasil AI, termasuk Hero Banner beranda. Pastikan banner yang diunggah sesuai dengan area banner beranda yang disediakan dashboard.
+Masukkan konten dan aset beranda dari hasil AI, termasuk Banner beranda. Pastikan banner yang diunggah sesuai dengan area banner beranda yang disediakan dashboard.
 
 Periksa kembali teks, urutan konten, dan tampilan visual setelah disimpan.
 
