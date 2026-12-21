@@ -20,7 +20,7 @@ Ikuti [Panduan Penggunaan dari Awal sampai Akhir](docs/panduan-penggunaan.md) un
    - **Belum memiliki usaha/toko:** `Saya ingin membuat toko online sepatu perempuan.`
    - **Sudah memiliki usaha/toko:** `Saya memiliki toko fashion yang menjual pakaian wanita dengan desain kekinian.`
 6. Untuk Step 1, output hanya Data Brand — Admin KumpulPay, Brand Color — Admin KumpulPay, dan Project Instructions. Tidak ada gambar pada tahap ini.
-7. Setelah brand siap, kirim `Buatkan favicon dan banner final` untuk menghasilkan aset visual.
+7. Setelah brand siap, kirim perintah sesuai kebutuhan: `Buatkan logo`, `Buatkan favicon`, `Buatkan banner 1`, `Buatkan banner N`, atau `Buatkan logo, favicon, banner`.
 8. Kirim `Lanjut step 2` untuk membuat kebijakan, lalu `Generate produk 1` untuk mulai membuat produk beserta gambarnya.
 
 > **RAG:** Project Instructions mengarahkan ChatGPT untuk mengambil hanya knowledge, skill, workflow, dan template yang relevan dengan tahap aktif. RAG membutuhkan akses retrieval yang benar-benar tersedia; instruksi tidak dengan sendirinya menghubungkan atau mengindeks repository.
@@ -43,8 +43,7 @@ Ikuti [Panduan Penggunaan dari Awal sampai Akhir](docs/panduan-penggunaan.md) un
 │   └── 07-workflow-and-state.md
 ├── skills/
 │   ├── brand-builder/SKILL.md
-│   ├── logo-generator/SKILL.md
-│   ├── hero-banner-generator/SKILL.md
+│   ├── brand-visual-generator/SKILL.md
 │   ├── store-policies/SKILL.md
 │   └── product-generator/SKILL.md
 ├── workflows/
@@ -72,9 +71,9 @@ Ikuti [Panduan Penggunaan dari Awal sampai Akhir](docs/panduan-penggunaan.md) un
 ## Batasan dan asumsi
 
 - Untuk prompt ide usaha, output hanya tiga bagian: Data Brand, Brand Color, dan Project Instructions. Tidak ada gambar atau penjelasan tambahan.
-- Aset visual brand hanya dihasilkan setelah perintah `Buatkan favicon dan banner final`.
+- Aset visual brand hanya dihasilkan setelah permintaan eksplisit Logo, Favicon, dan/atau Banner. Satu skill terpusat mendukung pembuatan parsial, sekaligus, dan beberapa banner.
 - Gambar produk hanya dihasilkan saat pengguna meminta generate produk.
 - Harga, stok, bahan, ukuran, klaim manfaat, sertifikasi, garansi, dan detail faktual yang tidak diberikan harus diperlakukan sebagai estimasi/usulan, bukan fakta.
 - Kebijakan yang dihasilkan adalah draf operasional, bukan nasihat hukum.
 - Jangan mengklaim gambar telah dibuat jika ImageGen tidak berhasil dijalankan.
-- Output gambar: PNG. Favicon 1:1 transparan; logo utama 1:1; Banner Logo landscape; Hero Banner beranda wide landscape (default 16:9); gambar produk 1:1.
+- Output gambar: PNG. Logo 1:1; Favicon 1:1 transparan; Banner wide landscape (default 16:9); gambar produk 1:1. Aset visual yang diminta dikirim sebagai file terpisah tanpa preview atau teks pendamping.
