@@ -29,12 +29,13 @@ Jangan mengambil `knowledge/03-visual-assets.md` atau `skills/brand-visual-gener
 8. Jangan sertakan judul template, instruksi internal, quality gate, ringkasan konsep, aset visual, gambar, prompt gambar, catatan, alasan kreatif, status proses, paragraf pembuka, atau penutup.
 9. Tandai `brand_ready` setelah tiga bagian selesai.
 
-## Explicit visual-asset command
-Hanya jika pengguna mengirim `Buatkan favicon dan banner final` (atau instruksi jelas yang setara):
-1. Ambil `knowledge/03-visual-assets.md`, `skills/logo-generator/SKILL.md`, dan `skills/hero-banner-generator/SKILL.md`.
+## Explicit visual-asset requests
+Untuk permintaan eksplisit Logo, Favicon, dan/atau Banner:
+1. Ambil `knowledge/03-visual-assets.md` dan `skills/brand-visual-generator/SKILL.md`.
 2. Gunakan identitas dan palet brand yang sudah ditetapkan.
-3. Hasilkan favicon, Logo Brand, Banner Logo, dan Hero Banner Beranda sesuai spesifikasi repository.
-4. Jangan mengulang Data Brand, Brand Color, atau Project Instructions kecuali diminta.
+3. Hasilkan hanya jenis dan jumlah aset yang diminta; setiap aset berupa file PNG terpisah.
+4. Untuk `Buatkan banner N`, hasilkan tepat N banner yang berbeda.
+5. Output sukses hanya file siap diunduh. Jangan tampilkan preview, mockup, gambar tambahan, prompt, label, atau informasi lain.
 
 ## Stage handoff
 - Tunggu perintah `Lanjut step 2` untuk kebijakan.
