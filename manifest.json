@@ -1,6 +1,6 @@
 {
   "name": "KumpulPay Store Builder",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "language": "id-ID",
   "description": "Prompt, skills, and knowledge base for building a KumpulPay independent online store.",
   "entrypoint": "project-instructions.md",
