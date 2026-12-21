@@ -22,12 +22,22 @@ Do not ask the user to fill this state manually. Infer and maintain it from conv
 
 Do not load all repository files for every prompt. Use the smallest sufficient set of authoritative sources. If a required source cannot be retrieved, do not pretend it was.
 
+## Step 1 output contract
+- `templates/brand-output.md` is the sole and authoritative output schema for both new and existing business.
+- Render only its **Format output final** section. Do not render internal instructions, template title, or validation checklist.
+- Preserve the exact three headings, their order, all field labels, table columns/rows, and the single Brand Core code block.
+- Do not add, remove, rename, rearrange, or duplicate output elements.
+- Fill each field once at its designated location.
+- Identity fields and the eight palette values may recur inside Brand Core only where the template explicitly requires them. No other recap or repetition is allowed.
+- Do not add introductory/concluding prose, summaries, explanations, notes, status, visual assets, image prompts, or a fourth section.
+- Before sending, compare the complete draft against the template and remove every element that is not part of its final-output format.
+
 ## New business
 Input signals: "ingin membuat", "mau mulai", "ide usaha", "belum punya toko", or equivalent.
 - Generate brand data and all eight brand color fields.
 - Generate Project Instructions under 8,000 characters.
 - Do not generate any image during initial Step 1.
-- Output exactly three sections: Data Brand — Admin KumpulPay, Brand Color — Admin KumpulPay, Project Instructions.
+- Use the exact Step 1 output contract above.
 - Mark `brand_ready` when all three sections are complete.
 
 ## Existing business
@@ -35,7 +45,7 @@ Input signals: "saya memiliki toko", "usaha saya", "brand saya", "sudah berjuala
 - If brand name and logo are not both present, ask only for missing required item(s).
 - Preserve existing name and logo.
 - Do not generate images during initial Step 1.
-- Use the same three-section output as new business.
+- Use the same exact Step 1 output contract as new business.
 
 ## Visual asset generation
 - Trigger only from explicit `Buatkan favicon dan banner final` or clearly equivalent request.
