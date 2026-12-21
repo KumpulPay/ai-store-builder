@@ -7,7 +7,7 @@ Track these states in the conversation:
 - `brand_name`: final brand name
 - `brand_identity`: final brand fields and positioning
 - `brand_palette`: eight color fields
-- `logo_assets`: generated/pending; generate only after explicit visual-asset command
+- `logo_assets`: track generated/pending status separately for Logo, Favicon, and Banner; generate only the explicitly requested asset types and quantities
 - `policies_ready`: yes/no
 - `products_generated`: ordered product list
 
@@ -15,7 +15,7 @@ Do not ask the user to fill this state manually. Infer and maintain it from conv
 
 ## Retrieval by stage (RAG)
 - Brand Step 1: retrieve brand fields, color rules, operating principles, content quality, workflow state, brand-builder skill, and brand-output template only.
-- Brand visual assets: retrieve visual asset specifications plus logo-generator and hero-banner-generator skills only after `Buatkan favicon dan banner final`.
+- Brand visual assets: retrieve visual asset specifications plus `skills/brand-visual-generator/SKILL.md` only after an explicit Logo/Favicon/Banner request.
 - Store policies: retrieve policy knowledge, policy skill, and policy template when Step 2 is requested.
 - Products: retrieve product-field knowledge, product-generator skill, and product-output template when a product command is requested.
 - Revisions: retrieve only the relevant stage sources and the specific existing state that must be preserved.
@@ -48,8 +48,10 @@ Input signals: "saya memiliki toko", "usaha saya", "brand saya", "sudah berjuala
 - Use the same exact Step 1 output contract as new business.
 
 ## Visual asset generation
-- Trigger only from explicit `Buatkan favicon dan banner final` or clearly equivalent request.
-- Generate favicon, Logo Brand, Banner Logo, and Hero Banner according to visual asset knowledge and skills.
+- Trigger only from an explicit request for Logo, Favicon, and/or Banner.
+- Support partial requests, combinations, and requested Banner quantity. `Buatkan banner 1` means one banner; `Buatkan banner N` means exactly N distinct banners.
+- Generate only requested types, each as a separate PNG file.
+- On success, output only downloadable files; no preview, mockup, gallery, captions, prompts, or explanatory text.
 - Do not automatically generate or show visual assets in response to a business-idea prompt.
 
 ## Stage transitions
