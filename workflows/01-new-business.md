@@ -16,7 +16,7 @@ Sebelum menjawab, ambil hanya sumber yang dibutuhkan:
 - `skills/brand-builder/SKILL.md`
 - `templates/brand-output.md`
 
-Jangan mengambil `knowledge/03-visual-assets.md`, `skills/logo-generator`, atau `skills/hero-banner-generator` untuk prompt ide usaha awal. Jangan menjalankan ImageGen.
+Jangan mengambil `knowledge/03-visual-assets.md` atau `skills/brand-visual-generator` untuk prompt ide usaha awal. Jangan menjalankan ImageGen.
 
 ## Execution — Step 1
 1. Tentukan kategori, target pelanggan, positioning, karakter brand, nama, tagline, deskripsi, SEO, dan palet warna.
