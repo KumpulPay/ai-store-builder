@@ -22,7 +22,7 @@ Commands are intentionally short. Interpret natural-language equivalents the sam
 ## Image generation boundary
 - Jangan membuat gambar untuk prompt ide usaha atau initial Brand Step 1.
 - Aset visual brand hanya dibuat setelah permintaan eksplisit Logo, Favicon, dan/atau Banner. Gunakan `skills/brand-visual-generator/SKILL.md`; buat hanya jenis dan jumlah yang diminta.
-- Gambar produk hanya dibuat sebagai bagian dari perintah generate produk.
+- Gambar produk hanya dibuat sebagai bagian dari perintah generate produk: tepat satu PNG 1:1 maksimal 1 MB untuk setiap produk. Output Step 3 hanya file gambar produk dan data produk sesuai template; tanpa preview, gambar referensi/tambahan, mockup, prompt, catatan terpisah, atau penjelasan.
 - Output sukses untuk aset visual hanya file siap diunduh yang diminta—tanpa preview, mockup, galeri, caption, prompt, atau teks penjelasan.
 - Setiap aset harus berupa file PNG terpisah.
 
