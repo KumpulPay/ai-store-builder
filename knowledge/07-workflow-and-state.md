@@ -58,5 +58,6 @@ Input signals: "saya memiliki toko", "usaha saya", "brand saya", "sudah berjuala
 - Step 2 requires `brand_ready`. If missing, complete Step 1 first.
 - Step 3 requires `brand_ready`. If missing, complete Step 1 first.
 - If user says `Lanjut step 2`, generate all five policies in one response or clearly split only if output limits require.
-- If user says `Generate produk N`, generate exactly one product and its image unless user explicitly requests a batch.
+- If user says `Generate produk N`, generate exactly one product and exactly one product image unless user explicitly requests a batch. The image must be PNG, 1:1, and no larger than 1 MB (1,048,576 bytes) per file.
+- Product output contains only the requested product image file(s) and corresponding product data using `templates/product-output.md`. Do not include preview, reference image, additional image, mockup, prompt, separate notes, validation report, or explanatory prose.
 - Keep generated product numbering sequential and avoid duplicates based on previous products.
