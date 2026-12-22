@@ -17,7 +17,7 @@ Do not ask the user to fill this state manually. Infer and maintain it from conv
 - Brand Step 1: retrieve brand fields, color rules, operating principles, content quality, workflow state, brand-builder skill, and brand-output template only.
 - Brand visual assets: retrieve visual asset specifications plus `skills/brand-visual-generator/SKILL.md` only after an explicit Logo/Favicon/Banner request.
 - Store policies: retrieve policy knowledge, policy skill, and policy template when Step 2 is requested.
-- Products: retrieve product-field knowledge, product-generator skill, and product-output template when a product command is requested.
+- Products: retrieve only product-field knowledge, product-generator skill, product-output template, brand identity, and prior product data needed for consistency. Do not retrieve brand visual-generation skills or unrelated visual references.
 - Revisions: retrieve only the relevant stage sources and the specific existing state that must be preserved.
 
 Do not load all repository files for every prompt. Use the smallest sufficient set of authoritative sources. If a required source cannot be retrieved, do not pretend it was.
