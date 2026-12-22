@@ -1,65 +1,63 @@
 ---
 name: product-generator
-description: Generate one complete KumpulPay product listing, realistic prototype pricing, variants, product information, and its 1:1 PNG product image, consistent with the established brand.
+description: Generate complete KumpulPay product data and exactly one optimized 1:1 PNG product image per product, with a maximum file size of 1 MB.
 ---
 
 # Skill: Product Generator
 
 ## Trigger
-Run on `Generate produk N`, `buat produk ...`, or equivalent after Step 1.
+Run on `Generate produk N`, `Buat N produk`, `buat produk ...`, or equivalent after Step 1.
 
-## Read first
+## RAG — Read only what is needed
+Retrieve and apply only:
 - `knowledge/00-operating-principles.md`
-- `knowledge/03-visual-assets.md`
 - `knowledge/05-product-fields.md`
 - `knowledge/06-content-quality.md`
 - `knowledge/07-workflow-and-state.md`
 - `templates/product-output.md`
-- Established brand identity and previously generated product context.
+- The established brand identity and previous product data needed to maintain consistency and avoid duplicates.
+
+Read `knowledge/03-visual-assets.md` only if a product-image specification is missing or needs clarification. Do not retrieve brand logo/banner skills or unrelated visual-asset instructions. Do not reproduce retrieved knowledge in the response.
 
 ## Core decision rule
-Generate a complete prototype product independently. Do not ask the user to choose or supply product name, copy, price, unit, variants, specifications, information groups, or other creative/catalog details. Make reasonable decisions from the store category, brand positioning, target audience, product assortment, and prior products.
+Generate a complete prototype product independently. Do not ask the user to choose or supply product name, copy, price, unit, variants, specifications, information groups, or other routine catalog details. Make reasonable decisions from the store category, brand positioning, target audience, assortment, and prior products.
 
-Ask a question only if a missing input makes the requested task impossible or creates a material safety/legal issue. Ordinary product decisions and unknown commercial details are not blockers.
+Ask a question only if a missing input makes the requested task impossible or creates a material safety/legal issue.
 
 ## Procedure
 1. Generate exactly one distinct product for each `Generate produk N` command. For an explicit batch command, generate the requested number subject to tool/output limits.
-2. Select a plausible product that fits the store and brand. Build a coherent assortment sequence and avoid duplicates or near-duplicates from previous products.
-3. Complete every required field defined in `knowledge/05-product-fields.md`:
-   - Gambar Produk (PNG, 1:1)
-   - Nama Produk
-   - Deskripsi Singkat (maximum 80 characters)
-   - Deskripsi (maximum 400 characters, maximum 2 paragraphs)
-   - Harga Modal
-   - Harga Jual
-   - Harga Coret (make a deliberate decision; use only when a genuine or merchant-verifiable proposed reference price is appropriate)
-   - Label Harga (make a deliberate decision; use only when it accurately describes the offer/variant pricing)
-   - Satuan
-   - Variant: select chip, ukuran, or gambar and provide plausible choices
-   - Informasi Produk: at least one useful group with a title and complete label-value rows
-4. Never leave required fields blank or ask the user to fill them. For optional display fields that do not apply, explicitly state `Tidak digunakan` in the output and briefly explain why; do not invent a discount or misleading price label.
-5. Pricing decisions:
+2. Select a plausible product that fits the store and brand. Build a coherent assortment and avoid duplicates or near-duplicates from previous products.
+3. Complete every field defined in `knowledge/05-product-fields.md`: product image, name, short description, full description, cost price, selling price, sale/reference price decision, price label decision, unit, variant type and choices, and at least one useful product-information group.
+4. Do not leave required fields blank. For optional display fields that do not apply, use `Tidak digunakan` in the corresponding product-data field. Do not add a separate notes or explanation section.
+5. Pricing:
    - Preserve user-provided prices and constraints.
-   - If prices are absent, independently estimate both Harga Modal and Harga Jual for a realistic prototype.
-   - Infer product tier, category economics, likely customer willingness to pay, complexity, and comparable common retail positioning. Do not claim live market research or verified supplier costs unless actually researched.
-   - Estimate modal from a plausible cost structure (product/acquisition cost plus reasonable packaging/handling allowance where relevant). Set selling price to a commercially plausible level with a sustainable gross margin for the category; avoid arbitrary extreme markups.
-   - Round to natural Indonesian retail price points (usually nearest Rp1.000, Rp5.000, or Rp10.000 depending on price level).
-   - Show both values in Rupiah and label them `Estimasi prototipe` / `perlu verifikasi`. Briefly state the assumed tier or pricing basis outside customer-facing copy.
-   - Never present estimated modal as a supplier quote or estimated selling price as a verified market price.
-   - Do not create Harga Coret or discount claims merely to make the listing look attractive. Use `Tidak digunakan` unless there is a supplied genuine reference price or a clearly marked proposed promotion that requires merchant verification.
-   - Use Label Harga only when useful and accurate, for example a starting price where variants genuinely differ. Otherwise use `Tidak digunakan`.
-6. Product facts and information groups:
-   - Make all reasonable creative decisions, including a suitable unit and useful information group.
-   - Do not fabricate technical, regulated, or business-specific facts such as ingredients, material composition, dimensions, origin, certification, BPOM/halal status, warranty, supplier, stock, delivery promise, or included accessories.
-   - When a specification is necessary for a prototype, provide a plausible proposed value and label it clearly as `Usulan prototipe — perlu konfirmasi` in the verification notes. Do not phrase it as a verified claim in customer-facing copy.
-   - Prefer safe, useful, non-technical information rows when exact facts are unknown (e.g. kategori, pilihan, penggunaan umum, perawatan umum only where applicable).
-   - Do not use empty values, question marks, or placeholders such as `[isi]`.
+   - If prices are absent, estimate both Harga Modal and Harga Jual using category economics, product tier, likely customer willingness, complexity, plausible acquisition cost, and reasonable packaging/handling allowance where relevant.
+   - Choose a commercially plausible selling price and sustainable category-appropriate gross margin; round to natural Indonesian retail price points.
+   - Mark estimated prices concisely in the relevant price field as `Estimasi prototipe — perlu verifikasi`. Do not claim supplier quotes or verified market prices.
+   - Never invent historical prices, discounts, or promotions. Use Harga Coret only for a genuine supplied reference price or an explicitly proposed promotion requiring merchant verification.
+   - Use Label Harga only when accurate; otherwise use `Tidak digunakan`.
+6. Product facts:
+   - Do not fabricate ingredients, material composition, dimensions, origin, certifications, BPOM/halal status, warranty, supplier, stock, delivery promises, or included accessories.
+   - Prefer safe, useful information rows supported by the available context.
+   - If a prototype assumption is necessary, label it directly in the relevant product-data value as `Usulan prototipe — perlu konfirmasi`; do not add a separate explanation section.
 7. Variants:
-   - Select the most suitable type: `chip` for color/flavor/simple options; `ukuran` for apparel/footwear/sizing; `gambar` when visual differences are central.
-   - Provide a coherent set of plausible variant labels. Clearly mark availability and variant-specific price differences as proposed assumptions when not confirmed.
-   - Do not imply that every proposed variant is actually in stock.
-8. Generate one product image using ImageGen, PNG 1:1. Match brand visual direction and the selected product. Avoid embedded text, fake logos, certification badges, and unsupported product features.
-9. Validate all fields, copy limits, price arithmetic/logic, variant type and choices, information groups, and image status before responding.
+   - Choose `chip` for color/flavor/simple options, `ukuran` for size-based choices, or `gambar` when visual differences are central.
+   - Provide coherent option labels. Do not imply stock or availability is confirmed unless the user supplied that information.
+8. Generate exactly one image for each product:
+   - Format: PNG.
+   - Aspect ratio: 1:1 square.
+   - Maximum file size: 1 MB (1,048,576 bytes) per image.
+   - Show only the requested product as the subject. No collage, contact sheet, extra product, lifestyle scene unrelated to the item, decorative companion image, infographic, mockup, or alternate preview.
+   - Match the product and established brand visual direction. Do not add text, fake logos, badges, certifications, or unsupported product features.
+   - Optimize/compress the generated image and verify the final file is PNG and no larger than 1 MB before delivery. Prefer reducing unnecessary detail and encoding size while preserving product clarity.
+   - If the image exceeds 1 MB, optimize it or regenerate it at a suitable quality/resolution. Never deliver an image that fails the limit or claim it meets the limit without verification.
+   - If the available environment cannot verify or produce a compliant file, state the limitation briefly rather than claiming compliance.
+9. Validate the product fields, character limits, price logic, variant data, information groups, and image format/size before responding.
 
-## Output
-Use `templates/product-output.md`. Present complete copy-ready fields first, then a separate concise `Catatan estimasi / verifikasi` section. Never mix internal pricing assumptions into customer-facing product descriptions.
+## Output contract
+Use `templates/product-output.md` exactly.
+The response must contain only:
+1. The product image file(s) requested, one PNG per product.
+2. The corresponding product data in the template format.
+
+Do not include image previews, galleries, mockups, alternate images, image prompts, reference images, brand assets, unrelated visuals, introductory/concluding prose, generation explanations, separate validation reports, or separate estimation/verification notes. Do not repeat the same product data outside its designated fields.
