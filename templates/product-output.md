@@ -1,13 +1,12 @@
 # Step 3 — Produk [N]
 
 ## Data Produk — Admin KumpulPay
-- **Gambar Produk:** PNG, 1:1 — [status hasil gambar]
 - **Nama Produk:**
 - **Deskripsi Singkat:** [maks. 80 karakter]
 - **Deskripsi:** [maks. 400 karakter, maks. 2 paragraf]
-- **Harga Modal:** Rp...
-- **Harga Jual:** Rp...
-- **Harga Coret:** Tidak digunakan / Rp... (jelaskan status referensi di catatan)
+- **Harga Modal:** Rp... [cantumkan “Estimasi prototipe — perlu verifikasi” jika merupakan estimasi]
+- **Harga Jual:** Rp... [cantumkan “Estimasi prototipe — perlu verifikasi” jika merupakan estimasi]
+- **Harga Coret:** Tidak digunakan / Rp...
 - **Label Harga:** Tidak digunakan / [label yang akurat]
 - **Satuan:**
 - **Variant:**
@@ -20,18 +19,12 @@
 |---|---|
 | [Label] | [Value] |
 
-[Tambahkan group lain jika relevan.]
+[Tambahkan group lain hanya jika relevan.]
 
-## Catatan estimasi / verifikasi
-- **Harga:** Jelaskan tier dan dasar estimasi Harga Modal serta Harga Jual. Tandai keduanya sebagai estimasi prototipe sampai diverifikasi pemilik toko.
-- **Variant:** Tandai pilihan/availability dan perbedaan harga sebagai usulan jika belum dikonfirmasi.
-- **Spesifikasi:** Catat hanya fakta atau asumsi yang memang perlu diverifikasi. Jangan mengarang sertifikasi, bahan, dimensi, stok, supplier, garansi, atau isi kemasan.
-- **Harga Coret/Label Harga:** Jelaskan alasan jika tidak digunakan atau status verifikasi jika diusulkan.
+## Gambar Produk
+- **File:** [lampirkan tepat satu file PNG untuk produk ini]
+- **Rasio:** 1:1
+- **Ukuran file:** maksimal 1 MB (1.048.576 byte)
 
-## Validasi
-- Deskripsi singkat: __/80 karakter.
-- Deskripsi: __/400 karakter.
-- Jumlah paragraf: __.
-- Semua field wajib terisi: ya/tidak.
-- Minimal satu group informasi dengan label-value: ya/tidak.
-- Harga modal dan harga jual sudah diberi status estimasi bila belum diberikan pengguna: ya/tidak.
+## Batas Output
+Tampilkan hanya data produk dan satu file gambar produk yang sesuai untuk setiap produk. Jangan menampilkan catatan internal, catatan estimasi terpisah, checklist validasi, prompt gambar, preview, galeri, mockup, gambar referensi, gambar tambahan, atau penjelasan lain.
